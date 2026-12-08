@@ -20,6 +20,8 @@ coverage/
 __test__/
 .check*/
 .publish-test/
+.preview-test/
+preview/
 *.tmp.js
 
 # Local copy of Three.js (runtime loads it from CDN)
