@@ -1591,6 +1591,70 @@
 
   .save-delete:disabled { cursor: not-allowed; opacity: 0.38; }
 
+  .hunger-warning {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(460px, calc(100vw - 44px));
+    padding: 10px 16px 10px 12px;
+    border: 1px solid rgba(255, 172, 118, 0.46);
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(54, 27, 22, 0.94), rgba(20, 29, 37, 0.94));
+    box-shadow: 0 14px 46px rgba(0, 0, 0, 0.42), 0 0 34px rgba(255, 125, 76, 0.13);
+    color: #ffe0c6;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translate(-50%, -9px);
+    transition: opacity 0.24s ease, transform 0.24s ease;
+    pointer-events: none;
+  }
+
+  .hunger-warning.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    animation: hungerWarningPulse 2.2s ease-in-out infinite;
+  }
+
+  .hunger-warning > i {
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 187, 132, 0.48);
+    background: rgba(255, 147, 92, 0.14);
+    color: #ffc38e;
+    font-style: normal;
+    font-weight: 800;
+    box-shadow: 0 0 18px rgba(255, 137, 77, 0.22);
+  }
+
+  .hunger-warning strong { display: block; color: #fff0df; font-weight: 700; }
+
+  .hunger-warning small {
+    display: block;
+    margin-top: 2px;
+    color: #d8a98d;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  @keyframes hungerWarningPulse {
+    0%, 100% { border-color: rgba(255, 172, 118, 0.36); box-shadow: 0 14px 46px rgba(0, 0, 0, 0.42), 0 0 28px rgba(255, 125, 76, 0.09); }
+    50% { border-color: rgba(255, 193, 139, 0.66); box-shadow: 0 14px 46px rgba(0, 0, 0, 0.42), 0 0 42px rgba(255, 125, 76, 0.2); }
+  }
+
+  @media (max-width: 900px) {
+    .hunger-warning { top: auto; bottom: 122px; }
+  }
+
   .hud-bottom {
     position: absolute;
     left: 22px;
@@ -2530,6 +2594,11 @@
     </div>
   </div>
 
+  <div class="hunger-warning" id="hungerWarning" role="status" aria-live="polite">
+    <i>!</i>
+    <span><strong>微光兽饿得发慌 · 食盆空了</strong><small>靠近食盆按 E，放入光果或手持料理</small></span>
+  </div>
+
   <div class="hud-bottom">
     <div class="interact-prompt" id="interactPrompt">
       <kbd>E</kbd>
@@ -2590,7 +2659,7 @@
         <em id="dishMeta">未手持料理</em>
       </button>
     </div>
-    <p class="panel-tip">提示：微光兽平时在兽园里自由活动；当你靠近到约 3 米时，它会停下来看向你。饥饿低于 30 时会主动走向光果食盆；精力低于 20 时会自己回窝睡觉。小屋里的料理可以在物品栏中切换为手持物后喂给它。</p>
+    <p class="panel-tip">提示：微光兽平时在兽园里自由活动；当你靠近到约 3 米时，它会停下来看向你。饥饿低于 10 且食盆里有食物时，它会自己走过去吃；食盆空了则会持续提醒你投喂。精力低于 20 时会自己回窝睡觉。小屋里的料理可以在物品栏中切换为手持物后放入食盆。</p>
   </div>
 </div>
 
@@ -2623,7 +2692,7 @@
     <p class="modal-sub">在 50 × 50 的封闭兽园里，照顾并训练你的微光兽。<br>所有角色与场景均由代码几何体实时生成。</p>
     <div class="help-grid">
       <div class="help-item"><strong>行走与环视</strong><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动，按住鼠标左键拖动可上下左右自由旋转视角，滚轮缩放距离。按 <kbd>空格</kbd> 跳跃。</span></div>
-      <div class="help-item"><strong>互动</strong><span>靠近微光兽或果树时按 <kbd>E</kbd>。靠近微光兽可喂食、抚摸、训练与睡觉。东北角的小屋门口按 <kbd>E</kbd> 进入。</span></div>
+      <div class="help-item"><strong>互动</strong><span>靠近微光兽、果树或食盆时按 <kbd>E</kbd>。靠近微光兽可喂食、抚摸、训练与睡觉；靠近食盆可提前放入光果或手持料理。东北角的小屋门口按 <kbd>E</kbd> 进入。</span></div>
       <div class="help-item"><strong>小屋与床</strong><span>小屋里有床、床头灯、沙发、坩埚和书架。靠近床按 <kbd>E</kbd> 可以睡到白天或夜晚，跳过一段时间。</span></div>
       <div class="help-item"><strong>做菜与物品栏</strong><span>靠近坩埚按 <kbd>E</kbd> 开始烹饪小游戏。按 <kbd>空格</kbd> 在金色火候区停下，累计完美步骤可获得完美品质料理。按 <kbd>I</kbd> 打开物品栏切换手持物。</span></div>
       <div class="help-item"><strong>投喂料理</strong><span>在物品栏选中料理后，靠近微光兽按 <kbd>E</kbd>，使用互动面板中的「投喂手持料理」。普通与完美品质提供不同增益。</span></div>
@@ -2634,7 +2703,7 @@
       <div class="help-item"><strong>成长与进化</strong><span>经验满自动升级。Lv.5 且亲密度 ≥ 60 进化；Lv.10 且亲密度 ≥ 90 再次进化。</span></div>
       <div class="help-item"><strong>资源与存档</strong><span>靠近果树采集光果。属性、进化、光果、时间与物品栏都会自动保存；顶部「存」可打开存档管理。</span></div>
     </div>
-    <p class="panel-tip">微光兽平时自由闲逛；玩家靠近到约 3 米时会停下来注视玩家。精力低于 20 会回窝睡觉，饥饿低于 30 会前往食盆，优先级高于闲逛。</p>
+    <p class="panel-tip">微光兽平时自由闲逛；玩家靠近到约 3 米时会停下来注视玩家。精力低于 20 会回窝睡觉；饥饿低于 10 且食盆里有食物时会自动前往进食，食盆为空时会持续提醒你投喂。</p>
   </div>
 </div>
 
@@ -3162,6 +3231,26 @@
     });
   }
 
+  function normalizeBowlFood(raw) {
+    if (!Array.isArray(raw)) return [];
+    const result = [];
+    raw.slice(0, 3).forEach((entry) => {
+      if (!entry) return;
+      if (entry.kind === 'fruit') {
+        result.push({ kind: 'fruit' });
+        return;
+      }
+      if (entry.kind === 'dish' && DISH_CATALOG[entry.dishId]) {
+        result.push({
+          kind: 'dish',
+          dishId: entry.dishId,
+          quality: entry.quality === 'perfect' ? 'perfect' : 'normal'
+        });
+      }
+    });
+    return result;
+  }
+
   function dishKey(dishId, quality) {
     return `${dishId}:${quality}`;
   }
@@ -3264,6 +3353,7 @@
     transitioning: false,
     worldTime: savedWorldTime,
     timeLightTimer: 0,
+    hungerWarned: false,
   };
 
   const keys = Object.create(null);
@@ -3296,6 +3386,7 @@
     valLevel: $('valLevel'),
     valIntimacy: $('valIntimacy'),
     valFruit: $('valFruit'),
+    hungerWarning: $('hungerWarning'),
     evoHint: $('evoHint'),
     saveHint: $('saveHint'),
     helpBtn: $('helpBtn'),
@@ -3498,8 +3589,15 @@
       float fresnel = pow(1.0 - facing, uRimPower);
 
       float band = 0.5 + 0.5 * sin(vWorldPos.y * 9.0 - uTime * 1.7 + uMood * 3.0);
+      float fuzz = sin(vWorldPos.x * 43.0 + uTime * 0.35)
+        * sin(vWorldPos.y * 37.0)
+        * sin(vWorldPos.z * 41.0 + uTime * 0.2);
+      float skinSpeckle = smoothstep(0.84, 0.98,
+        sin(vWorldPos.x * 13.0) * sin(vWorldPos.y * 17.0) * sin(vWorldPos.z * 11.0));
       vec3 base = uColor * (0.82 + 0.18 * band);
       base *= 0.72 + 0.28 * facing;
+      base *= 0.975 + (fuzz * 0.5 + 0.5) * 0.045;
+      base += uRimColor * skinSpeckle * 0.035;
       vec3 glow = uRimColor * fresnel * (0.72 + 0.24 * sin(uTime * 2.2));
       vec3 color = base + glow;
 
@@ -4171,6 +4269,11 @@
   }
 
   const foodPoint = new THREE.Vector3(4, 0, -8);
+  const BOWL_CAPACITY = 3;
+  const BOWL_AUTO_EAT_HUNGER = 10;
+  let bowlFood = normalizeBowlFood(loadedSave && loadedSave.bowlFood);
+  let bowlFoodGroup = null;
+  const bowlDishMaterials = new Map();
   const nestPoint = new THREE.Vector3(-16, 0, -14);
   const trainingPoint = new THREE.Vector3(14, 0, -8);
   const CABIN_CENTER = new THREE.Vector3(17, 0, 17);
@@ -4501,6 +4604,113 @@
     });
   }
 
+  function getBowlDishMaterial(tint) {
+    if (!bowlDishMaterials.has(tint)) {
+      bowlDishMaterials.set(tint, new THREE.MeshStandardMaterial({
+        color: new THREE.Color(tint),
+        emissive: new THREE.Color(tint),
+        emissiveIntensity: 0.16,
+        roughness: 0.5,
+        metalness: 0.02
+      }));
+    }
+    return bowlDishMaterials.get(tint);
+  }
+
+  function getBowlFoodInfo(item) {
+    if (!item) return null;
+    if (item.kind === 'fruit') {
+      return {
+        label: '光果',
+        effects: { hunger: 25, mood: 5, intimacy: 2 },
+        icon: '✦'
+      };
+    }
+    const dish = DISH_CATALOG[item.dishId];
+    if (!dish) return null;
+    return {
+      label: `${QUALITY_LABEL[item.quality]}${dish.name}`,
+      effects: dish[item.quality],
+      icon: dish.icon
+    };
+  }
+
+  function updateBowlVisual() {
+    if (!bowlFoodGroup) return;
+    while (bowlFoodGroup.children.length) {
+      bowlFoodGroup.remove(bowlFoodGroup.children[0]);
+    }
+    const slots = [
+      [-0.36, 0.5, 0.08],
+      [0.32, 0.5, -0.2],
+      [0.02, 0.5, 0.36]
+    ];
+    bowlFood.forEach((item, index) => {
+      const [x, y, z] = slots[index];
+      if (item.kind === 'fruit') {
+        addMesh(bowlFoodGroup, geometryReuse.sphereLow, MAT.fruit, x, y, z, 0.15, 0.15, 0.15).castShadow = true;
+        return;
+      }
+      const dish = DISH_CATALOG[item.dishId];
+      if (!dish) return;
+      addMesh(bowlFoodGroup, geometryReuse.cylinder, MAT.woodDark, x, 0.445, z, 0.32, 0.035, 0.32).castShadow = true;
+      addMesh(bowlFoodGroup, geometryReuse.sphereLow, getBowlDishMaterial(dish.tint), x, y, z, 0.2, 0.12, 0.2).castShadow = true;
+    });
+  }
+
+  function placeFoodInBowl() {
+    if (bowlFood.length >= BOWL_CAPACITY) {
+      showToast('食盆已经装满了，等它吃完再放吧。');
+      return false;
+    }
+    const heldStack = findHeldDishStack();
+    let item = null;
+    if (heldStack) {
+      item = { kind: 'dish', dishId: heldStack.dishId, quality: heldStack.quality };
+      consumeHeldDish();
+    } else if (fruits > 0) {
+      fruits -= 1;
+      item = { kind: 'fruit' };
+    } else {
+      showToast('没有可放入食盆的食物。去采集光果或做一份料理吧。', 'bad');
+      return false;
+    }
+
+    bowlFood.push(item);
+    updateBowlVisual();
+    const info = getBowlFoodInfo(item);
+    showToast(`放入${info.label} · 食盆 ${bowlFood.length}/${BOWL_CAPACITY}`, 'good');
+    if (petData.hunger < BOWL_AUTO_EAT_HUNGER && petAI.state !== 'sleep' && !trainingGame.active) {
+      setPetState('seekFood', { force: true });
+    }
+    updateHUD(true);
+    saveGame();
+    return true;
+  }
+
+  function consumeBowlFood() {
+    if (!bowlFood.length) return null;
+    const item = bowlFood.shift();
+    const info = getBowlFoodInfo(item);
+    updateBowlVisual();
+    if (!info) {
+      updateHUD(true);
+      saveGame();
+      return null;
+    }
+
+    petData.hunger = clamp(petData.hunger + info.effects.hunger, 0, 100);
+    petData.mood = clamp(petData.mood + info.effects.mood, 0, 100);
+    petData.intimacy = clamp(petData.intimacy + info.effects.intimacy, 0, 100);
+    pet.reaction = 1.0;
+    applyStageColors(petData.stage);
+    showToast(`微光兽自己吃掉了${info.label} · 饥饿 +${info.effects.hunger}`, 'good');
+    checkEvolution();
+    updateHUD(true);
+    saveGame();
+    return info;
+  }
+
   function buildFoodBowl() {
     const bowl = new THREE.Group();
     bowl.position.copy(foodPoint);
@@ -4512,12 +4722,9 @@
     addMesh(bowl, geometryReuse.circle, MAT.bowlInner, 0, 0.385, 0, 1.02, 1.02, 1, -Math.PI / 2, 0, 0);
     addMesh(bowl, geometryReuse.torus, MAT.woodDark, 0, 0.36, 0, 1.15, 1.15, 1.15, -Math.PI / 2, 0, 0);
 
-    const fruitPositions = [
-      [-0.38, 0.49, 0.08], [0.14, 0.53, -0.28], [0.42, 0.47, 0.22], [-0.05, 0.48, 0.45], [0.07, 0.61, 0.02]
-    ];
-    fruitPositions.forEach(([x, y, z], index) => {
-      addMesh(bowl, geometryReuse.sphereLow, MAT.fruit, x, y, z, 0.16, 0.16, 0.16, index, index * 0.4, 0);
-    });
+    bowlFoodGroup = new THREE.Group();
+    bowl.add(bowlFoodGroup);
+    updateBowlVisual();
 
     addCollider(foodPoint.x - 0.9, foodPoint.x + 0.9, foodPoint.z - 0.9, foodPoint.z + 0.9, {
       tag: 'bowl'
@@ -5487,6 +5694,8 @@
       highlight.castShadow = false;
       const haloEye = addMesh(eye, geometryReuse.sphere, eyeHaloMaterial, 0, 0, 0.058, 0.15, 0.18, 0.028);
       haloEye.castShadow = false;
+      const eyelid = addMesh(eye, new THREE.TorusGeometry(0.145, 0.012, 5, 18, Math.PI), bodyMaterial, 0, 0.05, 0.045, 1, 1, 1, 0, 0, 0);
+      eyelid.castShadow = false;
       eyeGroups.push(eye);
     });
 
@@ -5499,6 +5708,19 @@
     addMesh(headGroup, geometryReuse.sphere, bodyMaterial, -0.49, -0.08, 0.25, 0.14, 0.18, 0.12, 0, 0, 0.35).castShadow = true;
     addMesh(headGroup, geometryReuse.sphere, bodyMaterial, 0.49, -0.08, 0.25, 0.14, 0.18, 0.12, 0, 0, -0.35).castShadow = true;
 
+    // 脸颊、眉骨与颈部增加少量分层绒毛，让轮廓不再只是单一球形。
+    for (const side of [-1, 1]) {
+      addMesh(headGroup, geometryReuse.cone, bodyMaterial, side * 0.54, -0.03, 0.2, 0.045, 0.17, 0.045, 0, 0, side * 0.78).castShadow = true;
+      addMesh(headGroup, geometryReuse.cone, bodyMaterial, side * 0.58, 0.07, 0.14, 0.035, 0.13, 0.035, 0, 0, side * 0.95).castShadow = true;
+      addMesh(headGroup, geometryReuse.cone, bodyMaterial, side * 0.24, 0.25, 0.52, 0.045, 0.14, 0.04, 0, 0, side * -0.18).castShadow = true;
+    }
+    for (let i = -2; i <= 2; i += 1) {
+      addMesh(bodyPivot, geometryReuse.icosa, bodyMaterial, i * 0.11, 0.33 + Math.abs(i) * 0.015, 0.55, 0.12, 0.11, 0.08, 0, 0, i * 0.08).castShadow = true;
+    }
+    for (let i = 0; i < 3; i += 1) {
+      addMesh(bodyPivot, geometryReuse.icosa, MAT.petBelly, (i - 1) * 0.13, 0.17 + i * 0.02, 0.7, 0.09, 0.08, 0.06);
+    }
+
     const legPivots = [];
     const legOffsets = [
       [-0.44, 0.36, -0.31], [0.44, 0.36, -0.31],
@@ -5510,10 +5732,16 @@
       bodyPivot.add(leg);
       const legMesh = addMesh(leg, geometryReuse.cylinderLow, bodyMaterial, 0, -0.17, 0, 0.115, 0.38, 0.115);
       legMesh.castShadow = true;
+      addMesh(leg, geometryReuse.sphere, bodyMaterial, 0, -0.04, 0, 0.125, 0.1, 0.125).castShadow = true;
+      addMesh(leg, geometryReuse.torus, MAT.petBelly, 0, -0.06, 0, 0.13, 0.13, 0.13, Math.PI / 2, 0, 0);
+
       const foot = addMesh(leg, geometryReuse.sphere, MAT.petBelly, 0, -0.31, 0.07, 0.16, 0.09, 0.22);
       foot.castShadow = true;
-      addMesh(leg, geometryReuse.sphereLow, MAT.petBelly, -0.055, -0.3, 0.22, 0.045, 0.032, 0.055);
-      addMesh(leg, geometryReuse.sphereLow, MAT.petBelly, 0.055, -0.3, 0.22, 0.045, 0.032, 0.055);
+      for (let toe = -1; toe <= 1; toe += 1) {
+        const toeX = toe * 0.06;
+        addMesh(leg, geometryReuse.sphereLow, MAT.petBelly, toeX, -0.305, 0.225, 0.05, 0.038, 0.065);
+        addMesh(leg, geometryReuse.cone, MAT.petHorn, toeX, -0.315, 0.292, 0.018, 0.06, 0.018, Math.PI / 2, 0, 0);
+      }
       leg.userData.index = index;
       legPivots.push(leg);
     });
@@ -5521,14 +5749,21 @@
     const tailPivot = new THREE.Group();
     tailPivot.position.set(0, -0.12, -0.7);
     bodyPivot.add(tailPivot);
-    const tailSegmentA = addMesh(tailPivot, geometryReuse.sphere, bodyMaterial, 0, 0.02, -0.22, 0.17, 0.16, 0.35);
-    tailSegmentA.castShadow = true;
-    const tailSegmentB = addMesh(tailPivot, geometryReuse.sphere, bodyMaterial, 0, 0.12, -0.49, 0.13, 0.13, 0.26);
-    tailSegmentB.castShadow = true;
-    const tailTuft = addMesh(tailPivot, geometryReuse.icosa, MAT.petBelly, 0, 0.25, -0.68, 0.17, 0.18, 0.18);
-    tailTuft.castShadow = true;
-    addMesh(tailPivot, geometryReuse.sphere, bodyMaterial, -0.09, 0.28, -0.72, 0.09, 0.1, 0.1).castShadow = true;
-    addMesh(tailPivot, geometryReuse.sphere, bodyMaterial, 0.09, 0.21, -0.74, 0.075, 0.085, 0.085).castShadow = true;
+    const tailCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0.06, -0.25),
+      new THREE.Vector3(0.02, 0.18, -0.5),
+      new THREE.Vector3(0.01, 0.3, -0.72)
+    ]);
+    const tailTube = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 20, 0.085, 7, false), bodyMaterial);
+    tailTube.castShadow = true;
+    tailPivot.add(tailTube);
+    addMesh(tailPivot, geometryReuse.icosa, MAT.petBelly, 0, 0.3, -0.75, 0.18, 0.2, 0.2).castShadow = true;
+    addMesh(tailPivot, geometryReuse.sphere, bodyMaterial, -0.1, 0.3, -0.79, 0.085, 0.1, 0.11).castShadow = true;
+    addMesh(tailPivot, geometryReuse.sphere, bodyMaterial, 0.09, 0.24, -0.81, 0.075, 0.09, 0.1).castShadow = true;
+    for (let i = 0; i < 3; i += 1) {
+      addMesh(tailPivot, geometryReuse.icosa, bodyMaterial, (i - 1) * 0.06, 0.16 + i * 0.02, -0.38 - i * 0.08, 0.07, 0.05, 0.08, 0, 0, (i - 1) * 0.3);
+    }
 
     const wingGeometry = makeWingGeometry();
     const wingPivots = [];
@@ -5667,7 +5902,15 @@
       targetScale: 1,
       reaction: 0,
       sleepBlend: 0,
-      walkPhase: 0
+      walkPhase: 0,
+      idle: {
+        timer: randomRange(2.2, 4.6),
+        action: null,
+        time: 0,
+        duration: 0,
+        blinkTimer: randomRange(2.4, 5.5),
+        blinkTime: 0
+      }
     };
   }
 
@@ -5813,6 +6056,25 @@
     pathIndex: 0,
     pathKey: '',
     pathReplan: 0
+  };
+
+  const IDLE_ACTIONS = {
+    moss: [
+      { id: 'sniff', duration: 2.4 },
+      { id: 'leafShake', duration: 1.9 }
+    ],
+    lunar: [
+      { id: 'moonGaze', duration: 3.4 },
+      { id: 'tailArc', duration: 2.7 }
+    ],
+    ember: [
+      { id: 'pawTap', duration: 2.2 },
+      { id: 'flare', duration: 2.0 }
+    ],
+    frost: [
+      { id: 'wingBreathe', duration: 3.0 },
+      { id: 'headTilt', duration: 2.5 }
+    ]
   };
 
   const cookingGame = {
@@ -5963,7 +6225,8 @@
       petAI.wait = options.wait !== undefined ? options.wait : randomRange(1.1, 2.8);
       chooseWanderTarget();
     } else if (nextState === 'seekFood') {
-      petAI.target.set(foodPoint.x, 0, foodPoint.z + 2.4);
+      petAI.target.set(foodPoint.x, 0, foodPoint.z + 1.75);
+      petAI.wait = 0;
     } else if (nextState === 'seekNest') {
       petAI.target.set(nestPoint.x, 0, nestPoint.z);
     } else if (nextState === 'sleep') {
@@ -6036,7 +6299,7 @@
     const day = isDaytime();
     const sleepThreshold = habit.sleepBelow + (day && habit.dayEnergy > 1.2 ? 7 : 0);
     if (petData.energy < sleepThreshold) return 'seekNest';
-    if (petData.hunger < habit.seekFoodBelow) return 'seekFood';
+    if (petData.hunger < BOWL_AUTO_EAT_HUNGER && bowlFood.length > 0) return 'seekFood';
     return 'wander';
   }
 
@@ -6050,16 +6313,21 @@
     }
 
     if (petAI.state === 'sleep') {
-      petAI.moving = false;
-      return;
+      if (petData.hunger < BOWL_AUTO_EAT_HUNGER && bowlFood.length > 0) {
+        wakePet(false);
+      } else {
+        petAI.moving = false;
+        return;
+      }
     }
 
     const playerDistance = Math.hypot(
       player.group.position.x - pet.root.position.x,
       player.group.position.z - pet.root.position.z
     );
+    const criticalBowl = petData.hunger < BOWL_AUTO_EAT_HUNGER && bowlFood.length > 0;
     if (petAI.pausedByPlayer) {
-      if (playerDistance > PET_RESUME_DISTANCE) {
+      if (playerDistance > PET_RESUME_DISTANCE || criticalBowl) {
         petAI.pausedByPlayer = false;
       } else {
         petAI.moving = false;
@@ -6067,7 +6335,7 @@
         return;
       }
     }
-    if (playerDistance < PET_STOP_DISTANCE) {
+    if (playerDistance < PET_STOP_DISTANCE && !criticalBowl) {
       petAI.pausedByPlayer = true;
       petAI.moving = false;
       facePetTowardPlayer();
@@ -6093,13 +6361,22 @@
 
     if (petAI.state === 'seekFood') {
       const targetX = foodPoint.x;
-      const targetZ = foodPoint.z + 2.4;
+      const targetZ = foodPoint.z + 1.75;
       const distance = Math.hypot(targetX - pet.root.position.x, targetZ - pet.root.position.z);
-      if (distance < 0.85) {
+      if (distance < 0.72) {
         petAI.moving = false;
         petAI.faceAngle = Math.atan2(foodPoint.x - pet.root.position.x, foodPoint.z - pet.root.position.z);
         petAI.wait += dt;
+        if (petAI.wait >= 0.55) {
+          if (bowlFood.length > 0) {
+            consumeBowlFood();
+            setPetState('wander', { force: true, wait: 2.0 });
+          } else {
+            setPetState('wander', { force: true, wait: 1.2 });
+          }
+        }
       } else {
+        petAI.wait = 0;
         followPetPath(targetX, targetZ, 2.2, dt);
       }
       return;
@@ -6179,43 +6456,175 @@
     pet.reaction = damp(pet.reaction, 0, 6, dt);
     pet.walkPhase += dt * (petAI.moving ? 7.5 : 2.1);
     const bob = Math.sin(pet.walkPhase) * (petAI.moving ? 0.034 : 0.018);
-    pet.bodyPivot.position.y = 1.08 + bob - pet.sleepBlend * 0.32 + pet.reaction * 0.08;
-    pet.bodyPivot.rotation.x = damp(pet.bodyPivot.rotation.x, -0.34 * pet.sleepBlend, 5, dt);
-    pet.bodyPivot.rotation.z = Math.sin(t * 1.4) * 0.014 * (1 - pet.sleepBlend);
+
+    const idle = pet.idle;
+    let idleAction = null;
+    let idleEnvelope = 0;
+    let idleProgress = 0;
+    let bodyIdleY = 0;
+    let bodyLean = 0;
+    let bodySway = 0;
+    let headIdleX = 0;
+    let headIdleY = 0;
+    let headIdleZ = 0;
+    let earIdle = 0;
+    let tailIdleY = 0;
+    let tailIdleX = 0;
+    let legFrontL = 0;
+    let legFrontR = 0;
+    let flameIdle = 0;
+    let frostWingIdle = 0;
+    let featureHeadZ = 0;
+
+    const idleNow = petAI.state === 'wander'
+      && !petAI.moving
+      && pet.sleepBlend < 0.12
+      && pet.reaction < 0.15;
+
+    idle.blinkTimer -= dt;
+    if (idle.blinkTimer <= 0) {
+      idle.blinkTime = 0.16;
+      idle.blinkTimer = randomRange(3.2, 6.8);
+    }
+    if (idle.blinkTime > 0) idle.blinkTime -= dt;
+    const blinkFactor = idle.blinkTime > 0 ? 0.1 : 1;
+
+    if (idleNow) {
+      if (idle.action) {
+        idle.time += dt;
+        if (idle.time >= idle.duration) {
+          idle.action = null;
+          idle.timer = randomRange(3.0, 6.2);
+        } else {
+          idleAction = idle.action;
+          idleProgress = idle.time / idle.duration;
+          idleEnvelope = Math.sin(Math.PI * clamp(idleProgress, 0, 1));
+        }
+      } else {
+        idle.timer -= dt;
+        if (idle.timer <= 0) {
+          const actions = IDLE_ACTIONS[pet.speciesStyle] || IDLE_ACTIONS.moss;
+          const next = actions[Math.floor(Math.random() * actions.length)];
+          idle.action = next.id;
+          idle.time = 0;
+          idle.duration = next.duration;
+        }
+      }
+    } else {
+      idle.action = null;
+      idle.timer = randomRange(1.6, 3.2);
+    }
+
+    const eatingAtBowl = petAI.state === 'seekFood' && !petAI.moving && petAI.wait > 0.1;
+    if (eatingAtBowl) {
+      const bite = Math.sin(t * 8.5) * 0.5 + 0.5;
+      bodyLean += 0.08 + bite * 0.035;
+      headIdleX += 0.3 + bite * 0.08;
+      bodyIdleY -= 0.025 + bite * 0.012;
+    }
+
+    if (idleAction) {
+      const env = idleEnvelope;
+      const p = idleProgress;
+      if (idleAction === 'sniff') {
+        bodyIdleY -= 0.045 * env;
+        bodyLean += 0.14 * env;
+        headIdleX += 0.34 * env;
+        headIdleY += Math.sin(p * Math.PI * 4.0) * 0.13 * env;
+        earIdle += Math.sin(p * Math.PI * 8.0) * 0.045 * env;
+        bodySway += Math.sin(p * Math.PI * 3.0) * 0.012 * env;
+      } else if (idleAction === 'leafShake') {
+        headIdleZ += Math.sin(p * Math.PI * 9.0) * 0.08 * env;
+        featureHeadZ += Math.sin(p * Math.PI * 8.0) * 0.16 * env;
+        bodySway += Math.sin(p * Math.PI * 5.0) * 0.025 * env;
+        earIdle += Math.sin(p * Math.PI * 10.0) * 0.03 * env;
+      } else if (idleAction === 'moonGaze') {
+        headIdleX -= 0.24 * env;
+        headIdleY += Math.sin(p * Math.PI * 2.0) * 0.16 * env;
+        bodyLean -= 0.035 * env;
+        tailIdleY += Math.sin(p * Math.PI * 2.0) * 0.3 * env;
+        featureHeadZ -= 0.06 * env;
+        earIdle += Math.sin(p * Math.PI * 3.0) * 0.035 * env;
+      } else if (idleAction === 'tailArc') {
+        tailIdleY += Math.sin(p * Math.PI * 2.0) * 0.55 * env;
+        bodySway += Math.sin(p * Math.PI * 2.0) * 0.045 * env;
+        headIdleZ += 0.1 * env;
+        featureHeadZ += 0.04 * env;
+      } else if (idleAction === 'pawTap') {
+        const tap = Math.sin(p * Math.PI * 6.0);
+        legFrontL += Math.max(0, tap) * 0.42 * env;
+        legFrontR += Math.max(0, -tap) * 0.42 * env;
+        bodyIdleY += Math.abs(tap) * 0.018 * env;
+        headIdleY += Math.sin(p * Math.PI * 4.0) * 0.08 * env;
+        tailIdleY += Math.sin(p * Math.PI * 5.0) * 0.18 * env;
+      } else if (idleAction === 'flare') {
+        bodyLean -= 0.1 * env;
+        tailIdleY += 0.45 * env;
+        tailIdleX += 0.12 * env;
+        flameIdle += 0.34 * env;
+        headIdleX -= 0.08 * env;
+        headIdleZ += Math.sin(p * Math.PI * 4.0) * 0.05 * env;
+      } else if (idleAction === 'wingBreathe') {
+        bodyIdleY += Math.sin(p * Math.PI * 2.0) * 0.025 * env;
+        frostWingIdle += 0.18 * env;
+        headIdleX -= 0.05 * env;
+        tailIdleY += Math.sin(p * Math.PI * 2.0) * 0.08 * env;
+      } else if (idleAction === 'headTilt') {
+        headIdleZ += 0.2 * env;
+        headIdleY += 0.16 * env;
+        bodySway += 0.02 * env;
+        earIdle += 0.04 * env;
+      }
+    }
+
+    pet.bodyPivot.position.y = 1.08 + bob - pet.sleepBlend * 0.32 + pet.reaction * 0.08 + bodyIdleY;
+    // 待机偏移必须作为 damp 的目标，而不能加在 damp 结果之后；
+    // 否则每帧都会把偏移重新累加进当前角度，导致头部/身体持续旋转。
+    pet.bodyPivot.rotation.x = damp(pet.bodyPivot.rotation.x, -0.34 * pet.sleepBlend + bodyLean, 5, dt);
+    pet.bodyPivot.rotation.z = Math.sin(t * 1.4) * 0.014 * (1 - pet.sleepBlend) + bodySway;
 
     const playerDx = player.group.position.x - pet.root.position.x;
     const playerDz = player.group.position.z - pet.root.position.z;
     let localLook = Math.atan2(playerDx, playerDz) - pet.root.rotation.y;
     localLook = Math.atan2(Math.sin(localLook), Math.cos(localLook));
-    pet.headGroup.rotation.y = damp(pet.headGroup.rotation.y, clamp(localLook, -0.5, 0.5) * (1 - pet.sleepBlend), 4.2, dt);
-    pet.headGroup.rotation.x = damp(pet.headGroup.rotation.x, 0.18 * pet.sleepBlend - 0.04, 5, dt);
+    const headTargetY = clamp(localLook, -0.5, 0.5) * (1 - pet.sleepBlend) + headIdleY;
+    const headTargetX = 0.18 * pet.sleepBlend - 0.04 + headIdleX;
+    pet.headGroup.rotation.y = damp(pet.headGroup.rotation.y, headTargetY, 4.2, dt);
+    pet.headGroup.rotation.x = damp(pet.headGroup.rotation.x, headTargetX, 5, dt);
+    pet.headGroup.rotation.z = damp(pet.headGroup.rotation.z, headIdleZ, 5, dt);
 
     pet.legPivots.forEach((leg, index) => {
       const phase = pet.walkPhase + (index % 2 === 0 ? 0 : Math.PI);
       const swing = petAI.moving ? Math.sin(phase) * 0.52 : 0;
-      const target = swing + pet.sleepBlend * 1.05;
+      const target = swing + pet.sleepBlend * 1.05
+        + (index === 2 ? legFrontL : 0)
+        + (index === 3 ? legFrontR : 0);
       leg.rotation.x = damp(leg.rotation.x, target, 10, dt);
     });
 
-    pet.tailPivot.rotation.y = Math.sin(t * 2.15 + 0.4) * (0.2 + petData.mood / 100 * 0.24) * (1 - pet.sleepBlend * 0.7);
-    pet.tailPivot.rotation.x = Math.sin(t * 1.5) * 0.06 + pet.sleepBlend * 0.28;
+    pet.tailPivot.rotation.y = Math.sin(t * 2.15 + 0.4) * (0.2 + petData.mood / 100 * 0.24) * (1 - pet.sleepBlend * 0.7) + tailIdleY;
+    pet.tailPivot.rotation.x = Math.sin(t * 1.5) * 0.06 + pet.sleepBlend * 0.28 + tailIdleX;
     const earBase = pet.earBaseAngle !== undefined ? pet.earBaseAngle : 0.35;
-    pet.earL.rotation.z = earBase + Math.sin(t * 1.7) * 0.035 + pet.sleepBlend * -0.2;
-    pet.earR.rotation.z = -earBase - Math.sin(t * 1.5 + 0.5) * 0.035 + pet.sleepBlend * 0.2;
+    pet.earL.rotation.z = earBase + Math.sin(t * 1.7) * 0.035 + pet.sleepBlend * -0.2 + earIdle;
+    pet.earR.rotation.z = -earBase - Math.sin(t * 1.5 + 0.5) * 0.035 + pet.sleepBlend * 0.2 - earIdle;
+
+    if (pet.speciesFeatures && pet.speciesFeatures.head) {
+      pet.speciesFeatures.head.rotation.z = damp(pet.speciesFeatures.head.rotation.z, featureHeadZ, 6, dt);
+    }
 
     if (pet.flameGroup) {
-      pet.flameGroup.scale.y = 0.92 + Math.sin(t * 9.2) * 0.1;
-      pet.flameGroup.rotation.y = Math.sin(t * 4.6) * 0.12;
+      pet.flameGroup.scale.y = 0.92 + Math.sin(t * 9.2) * 0.1 + flameIdle;
+      pet.flameGroup.rotation.y = Math.sin(t * 4.6) * 0.12 + flameIdle * 0.35;
     }
     if (pet.frostWings) {
       pet.frostWings.children.forEach((wing, index) => {
         const direction = index === 0 ? -1 : 1;
-        wing.rotation.z = direction * (0.08 + Math.sin(t * 2.4 + index) * 0.05);
+        wing.rotation.z = direction * (0.08 + Math.sin(t * 2.4 + index) * 0.05 + frostWingIdle);
       });
     }
 
     pet.eyeGroups.forEach((eye) => {
-      eye.scale.y = damp(eye.scale.y, 1 - pet.sleepBlend * 0.84, 8, dt);
+      eye.scale.y = damp(eye.scale.y, (1 - pet.sleepBlend * 0.84) * blinkFactor, 18, dt);
     });
 
     pet.wingPivots.forEach((wing, index) => {
@@ -6513,6 +6922,24 @@
     }
   }
 
+  function updateHungerWarning() {
+    if (!dom.hungerWarning) return;
+    const show = state.started
+      && pet
+      && petData.hunger < BOWL_AUTO_EAT_HUNGER
+      && bowlFood.length === 0
+      && state.location === 'outdoor'
+      && !trainingGame.active
+      && !(battleGame && battleGame.active);
+    dom.hungerWarning.classList.toggle('show', show);
+    if (show && !state.hungerWarned) {
+      state.hungerWarned = true;
+      showToast('微光兽饿得发慌，食盆里却没有食物。按 E 放入光果或料理。', 'bad');
+    } else if (!show) {
+      state.hungerWarned = false;
+    }
+  }
+
   function updateHUD(force = false) {
     if (!pet) return;
     const species = getSpeciesInfo(petData.species);
@@ -6538,10 +6965,17 @@
     dom.stageBadge.classList.toggle('stage-2', petData.stage === 2);
     dom.stageBadge.classList.toggle('stage-3', petData.stage === 3);
 
-    const stateLabel = petAI.pausedByPlayer ? '停下来看着你' : (STATE_LABELS[petAI.state] || '悠闲闲逛');
+    const hungerAlert = petData.hunger < BOWL_AUTO_EAT_HUNGER && bowlFood.length === 0;
+    const stateLabel = hungerAlert
+      ? '饿坏了，食盆是空的'
+      : (petAI.pausedByPlayer ? '停下来看着你' : (STATE_LABELS[petAI.state] || '悠闲闲逛'));
     dom.petStateLabel.textContent = stateLabel;
     dom.stateDot.className = 'state-dot';
-    if (STATE_DOT_CLASS[petAI.state]) dom.stateDot.classList.add(STATE_DOT_CLASS[petAI.state]);
+    if (hungerAlert) {
+      dom.stateDot.classList.add('state-hungry');
+    } else if (STATE_DOT_CLASS[petAI.state]) {
+      dom.stateDot.classList.add(STATE_DOT_CLASS[petAI.state]);
+    }
 
     if (petData.stage < 3) {
       const next = petData.stage === 1
@@ -6560,7 +6994,9 @@
       ? '它蜷在微微发光的绒窝里，呼吸均匀。'
       : (petAI.pausedByPlayer
         ? '它停下来，抬头看着你，耳尖的微光轻轻晃动。'
-        : (petAI.state === 'seekFood' ? '它的肚子在轻轻叫，正望向光果食盆。' : '它自由地踱着步，尾巴轻轻摆动。'));
+        : (petAI.state === 'seekFood'
+          ? (bowlFood.length > 0 ? '它饿坏了，正走向装好食物的食盆。' : '它的肚子在轻轻叫，可食盆还是空的。')
+          : '它自由地踱着步，尾巴轻轻摆动。'));
     dom.interactLevel.textContent = `Lv.${petData.level}`;
     dom.interactIntimacy.textContent = String(Math.round(petData.intimacy));
     dom.interactEnergy.textContent = String(Math.round(petData.energy));
@@ -6569,6 +7005,7 @@
     updateHeldUI();
     updateClockUI();
     updateInteractionPrompt();
+    updateHungerWarning();
   }
 
   function findNearestTree() {
@@ -6624,6 +7061,21 @@
 
     if (!pet) {
       dom.interactPrompt.classList.remove('show');
+      return;
+    }
+    const bowlDistance = distanceToPoint(foodPoint);
+    if (bowlDistance < 2.75) {
+      const heldStack = findHeldDishStack();
+      if (bowlFood.length >= BOWL_CAPACITY) {
+        dom.interactPromptText.textContent = '食盆已满';
+      } else if (heldStack) {
+        dom.interactPromptText.textContent = `放入${DISH_CATALOG[heldStack.dishId].name}`;
+      } else if (fruits > 0) {
+        dom.interactPromptText.textContent = '放入光果';
+      } else {
+        dom.interactPromptText.textContent = '食盆空了 · 需要食物';
+      }
+      dom.interactPrompt.classList.add('show');
       return;
     }
     const petDistance = getPetDistance();
@@ -6768,6 +7220,7 @@
           battleWins: roster[key].battleWins
         }])),
         fruits,
+        bowlFood: bowlFood.map((item) => ({ ...item })),
         player: { x: saveX, z: saveZ },
         cameraYaw: saveCameraYaw,
         cameraPitch: saveCameraPitch,
@@ -6807,6 +7260,8 @@
     if (pet.root && pet.root.parent) scene.remove(pet.root);
     pet = buildPet(activeSpecies);
     fruits = Math.round(numeric(data.fruits, 3, 0, 999));
+    bowlFood = normalizeBowlFood(data.bowlFood);
+    if (bowlFoodGroup) updateBowlVisual();
 
     let playerX = numeric(data.player && data.player.x, 0, -22, 22);
     let playerZ = numeric(data.player && data.player.z, 8, -22, 22);
@@ -7931,6 +8386,10 @@
       return;
     }
 
+    if (distanceToPoint(foodPoint) < 2.75) {
+      placeFoodInBowl();
+      return;
+    }
     if (getPetDistance() < 3.75) {
       openInteractPanel();
       return;
@@ -8340,7 +8799,10 @@
     state.cameraPitch = 0.32;
     state.cameraDistance = 7.6;
     state.worldTime = DEFAULT_WORLD_TIME;
+    state.hungerWarned = false;
     inventory = [];
+    bowlFood = [];
+    if (bowlFoodGroup) updateBowlVisual();
     heldDishKey = '';
     dom.heldChip.dataset.quality = '';
     updateHeldUI();
@@ -8695,7 +9157,7 @@
     dom.startBtn.removeAttribute('aria-busy');
 
     window.GlimmerGarden = Object.freeze({
-      version: '1.0.0',
+      version: '1.1.0',
       getSnapshot() {
         return {
           started: state.started,
