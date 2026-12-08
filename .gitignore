@@ -1,0 +1,26 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs and local test artifacts
+*.log
+__test__/
+.check*/
+.publish-test/
+*.tmp.js
+
+# Local copy of Three.js (runtime loads it from CDN)
+three.min.js
