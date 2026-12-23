@@ -19,7 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Agent: replace this block after detecting the repository's package manager and build script.
       - name: Build static site
         run: |
           node build.mjs
